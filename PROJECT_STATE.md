@@ -50,3 +50,8 @@ Read this file and inspect actual Git/Vercel state before changing code. Update 
 - HTML commit `4087c48e2e7655ce4f9a4b04dcacf2f0f47459fe`; package version bump commit `ea779f13917b6b89400a1efd172042d34f655b44`.
 - Preview `https://moment52-18tloo8xi-wenchiehs-projects.vercel.app/`, deployment `dpl_s4dyxoye9VtyiGKHUhaKqzebDJhd`, READY, HTTP 200, target preview; served source matches GitHub after removing Vercel feedback script. All nine legacy regression tests passed in actual Vercel build. Previous V2.2.0 preview retained. No production promotion or paid service added.
 - Pending: visually verify wrapping on desktop/mobile and all earlier browser acceptance gates. Preorder remains closed. New preview origin does not inherit localStorage from previous preview.
+
+## Production release gate — 2026-12-07
+- Rechecked preview dpl_s4dyxoye9VtyiGKHUhaKqzebDJhd: HTTP 200, HTML exact match to GitHub blob dbc0efd9aa0a536880de0cbcec7a289bedb59729.
+- Confirmed latest production dpl_BPtY8eQyLgbN7ohSJzadPUioA83k READY, rollback candidate true, main commit 84f5daa9e4809f267c4f08982ee61e10909b7586.
+- Release HOLD: verified candidate has read-only legacy viewer and retains both storage keys, but no same-origin legacy application entry. Browser E2E, actual PNG output, mobile and same-origin fixture validation not yet evidenced. Do not promote this candidate until gates pass. No production changes made.
