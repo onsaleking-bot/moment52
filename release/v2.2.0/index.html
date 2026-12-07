@@ -26,11 +26,53 @@ function downloadFile(name,content,type){const a=document.createElement('a'),url
 function backup(list=records){downloadFile('52-archive-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'moment52-archive',version:1,records:list},null,2),'application/json;charset=utf-8')}
 function parseBackup(text){if(text.startsWith('52! — THE ONLY MOMENT\n')){const lines=text.split('\n');if(lines.length<6||!lines[3].startsWith('SPACE–TIME SIGNATURE: ')||lines[lines.length-1]!=='This moment will never happen again.')throw Error('文字格式不符');return [{time:lines[1],deck:lines[2].split(' '),id:lines[3].slice('SPACE–TIME SIGNATURE: '.length),obs:lines.slice(4,-1).join('\n')}]}const x=JSON.parse(text);if(!x||x.format!=='moment52-archive'||x.version!==1||!Array.isArray(x.records)||x.records.length>5000)throw Error('備份格式不符或紀錄過多');return x.records}
 async function verify(r,el){try{el.textContent=await valid(r)?'內容雜湊一致｜非數位簽章或可信時間戳':'驗證失敗｜內容可能已變更'}catch{el.textContent='無法執行驗證，請使用 HTTPS'}}
-function display(r){selected=r;const box=$('record');box.replaceChildren(make('div','MOMENT RECORD / '+r.id.slice(0,8),'eyebrow'),make('h3','This moment existed.'),make('div',r.time,'mono muted'));const deck=make('div',undefined,'deck');deck.setAttribute('aria-label','依順序排列的五十二張牌');r.deck.forEach(c=>deck.append(make('span',c,/[♥♦]/.test(c)?'red':'')));box.append(deck,make('div',r.obs||'（未留下文字）','observation'),make('div',r.id,'signature'));const check=make('p','尚未驗證','verification');check.setAttribute('role','status');box.append(check);const actions=make('div',undefined,'actions');actions.append(button('驗證紀錄',()=>verify(r,check)),button('下載紀錄',()=>downloadFile('52-moment-'+r.id.slice(0,12)+'.txt',recordText(r),'text/plain;charset=utf-8')),button('JSON 備份',()=>backup([r])),button('複製紀錄',async()=>{try{await navigator.clipboard.writeText(recordText(r));$('notice').textContent='已複製紀錄。'}catch{$('notice').textContent='複製失敗，請下載紀錄。'}}));box.append(actions);verify(r,check)}
+function display(r){selected=r;const box=$('record');box.replaceChildren(make('div','MOMENT RECORD / '+r.id.slice(0,8),'eyebrow'),make('h3','This moment existed.'),make('div',r.time,'mono muted'));const deck=make('div',undefined,'deck');deck.setAttribute('aria-label','依順序排列的五十二張牌');r.deck.forEach(c=>deck.append(make('span',c,/[♥♦]/.test(c)?'red':'')));box.append(deck,make('div',r.obs||'（未留下文字）','observation'),make('div',r.id,'signature'));const check=make('p','尚未驗證','verification');check.setAttribute('role','status');box.append(check);const actions=make('div',undefined,'actions');actions.append(button('驗證紀錄',()=>verify(r,check)),button('下載紀錄',()=>downloadFile('52-moment-'+r.id.slice(0,12)+'.txt',recordText(r),'text/plain;charset=utf-8')),button('JSON 備份',()=>backup([r])),button('下載 PNG 圖卡',()=>exportMomentPNG(r)),button('複製紀錄',async()=>{try{await navigator.clipboard.writeText(recordText(r));$('notice').textContent='已複製紀錄。'}catch{$('notice').textContent='複製失敗，請下載紀錄。'}}));box.append(actions);verify(r,check)}
 function archive(){const list=$('archive-list');list.replaceChildren();if(!records.length){list.append(make('p','No moments archived yet. / 尚無紀錄。','muted'));return}records.forEach(r=>{const row=make('div',undefined,'archive-row'),t=make('div'),actions=make('div',undefined,'actions');t.append(make('p',r.obs||'未命名的瞬間'),make('small',r.time+' / '+r.id.slice(0,12),'muted'));actions.append(button('查看',()=>{display(r);$('look').scrollIntoView({block:'start'})}),button('刪除',()=>{if(busy||!confirm('刪除本機紀錄？建議先匯出備份。'))return;if(save(records.filter(x=>x.id!==r.id))){if(selected?.id===r.id){selected=null;$('record').replaceChildren(make('h3','Not yet observed.'))}archive();status('已刪除本機紀錄。')}}));row.append(t,actions);list.append(row)})}
 $('backup').addEventListener('click',()=>backup());
 $('import').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file||busy){e.target.value='';return}busy=true;$('generate').disabled=true;try{if(storageBlocked)throw Error('原有資料讀取異常，未覆寫');if(file.size>5*1024*1024)throw Error('檔案超過 5 MB');const incoming=parseBackup(await file.text());for(const r of incoming)if(!await valid(r))throw Error('至少一筆紀錄格式或雜湊不符；未匯入任何紀錄');const map=new Map(records.map(r=>[r.id,r])),before=map.size;for(const r of incoming)map.set(r.id,{id:r.id,time:r.time,deck:r.deck,obs:r.obs});if(save(Array.from(map.values()).sort((a,b)=>b.time.localeCompare(a.time)))){archive();status('已匯入 '+(map.size-before)+' 筆新紀錄，重複紀錄已合併。')}}catch(err){status('匯入失敗：'+(err instanceof Error?err.message:'無法驗證'))}finally{busy=false;$('generate').disabled=false;e.target.value=''}});
 $('generate').addEventListener('click',async()=>{if(busy)return;busy=true;const btn=$('generate');btn.disabled=true;try{const deck=allCards.slice();for(let i=51;i>0;i--){const j=randomInt(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}const r={time:new Date().toISOString(),deck,obs:$('obs').value.trim(),id:''};r.id=await digest(r);const saved=save([r,...records.filter(x=>x.id!==r.id)]);display(r);archive();$('notice').textContent=saved?'已封存於此瀏覽器。可下載備份。':'儲存失敗：仍可下載此紀錄，請立即保存。'}catch{$('notice').textContent='此環境無法使用安全隨機或雜湊功能，請以 HTTPS 開啟。'}finally{busy=false;btn.disabled=false}});load();archive();
+
+
+function cardLines(ctx,text,width){
+ const out=[];
+ for(const para of String(text).split(/\r\n|\r|\n/)){
+  let line='';
+  for(const ch of Array.from(para)){
+   if(line&&ctx.measureText(line+ch).width>width){out.push(line);line=ch}else line+=ch;
+  }
+  out.push(line);
+ }
+ return out;
+}
+async function exportMomentPNG(r,legacy=false){
+ try{
+  if(legacy?!legacyValid(r):!await valid(r))throw Error('紀錄驗證失敗');
+  if(document.fonts?.ready)await document.fonts.ready;
+  const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=1800;
+  const c=canvas.getContext('2d');if(!c)throw Error('此裝置不支援圖卡');
+  const text=legacy?r.text:r.obs,signature=legacy?r.signature:r.id,time=legacy?r.timeIso:r.time,deck=legacy?legacyDeck(r):r.deck;
+  const font='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  c.fillStyle='#eae6dc';c.fillRect(0,0,1400,1800);c.strokeStyle='#25241f';c.lineWidth=2;c.strokeRect(72,72,1256,1656);
+  c.fillStyle='#25241f';c.textAlign='left';c.font='bold 72px Arial';c.fillText('52!',120,185);
+  c.font='22px monospace';c.fillText('THE MUSEUM OF THE ONLY MOMENT',120,232);c.textAlign='right';c.fillText('LOOK. / '+(legacy?'LEGACY':'EXHIBITION 001'),1280,185);
+  c.beginPath();c.moveTo(120,270);c.lineTo(1280,270);c.stroke();
+  c.textAlign='center';c.fillStyle='#777368';c.font='30px '+font;c.fillText('此刻我看見',700,345);
+  let size=60,lines,step;
+  while(size>=20){c.font=size+'px '+font;lines=cardLines(c,text||'（未留下文字）',1080);step=Math.ceil(size*1.36);if(lines.length*step<=650)break;size-=2;}
+  if(lines.length*step>650)throw Error('文字行數過多，請使用原始文字或 JSON 備份，不會截斷圖卡內容');
+  c.fillStyle='#25241f';const first=400+(650-lines.length*step)/2+size;lines.forEach((line,i)=>c.fillText(line,700,first+i*step));
+  c.strokeStyle='#777368';c.beginPath();c.moveTo(120,1090);c.lineTo(1280,1090);c.stroke();
+  c.textAlign='left';c.fillStyle='#25241f';c.font='21px monospace';c.fillText('52-CARD ARRANGEMENT',120,1145);
+  for(let i=0;i<52;i++){c.font='27px '+font;c.fillStyle=/[♥♦]/.test(deck[i])?'#8c3434':'#25241f';c.fillText(deck[i],120+(i%13)*89,1195+Math.floor(i/13)*44);}
+  c.fillStyle='#25241f';c.font='21px monospace';c.fillText('TIME / UTC',120,1405);c.font='30px monospace';c.fillText(time,120,1445);
+  c.font='21px monospace';c.fillText('CONTENT HASH / '+(legacy?'FNV-1a 64-bit':'SHA-256'),120,1490);
+  c.font='27px monospace';const chunks=signature.match(/.{1,32}/g);chunks.forEach((s,i)=>c.fillText(s,120,1530+i*35));
+  c.textAlign='center';c.font='27px Georgia';c.fillText('This Moment Will Never Happen Again.',700,1665);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG 產生失敗')),'image/png'));
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='52-moment-'+signature.slice(0,16)+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  (legacy?$('legacy-status'):$('notice')).textContent='收藏圖卡已產生。';
+ }catch(e){(legacy?$('legacy-status'):$('notice')).textContent='圖卡下載失敗：'+(e instanceof Error?e.message:'請改用原始資料備份');}
+}
 
 function createSignature(text, deck, isoTime) {
   const raw = `${text}|${deck.join("")}|${isoTime}`;
@@ -71,7 +113,7 @@ function legacyDeck(r){return r.deck.map(c=>c.slice(1)+c[0]);}
   info.append(make('p',r.text),make('small',r.timeIso+' / '+r.signature,'muted'));
   actions.append(button('查看原始紀錄',()=>{
    const box=$('legacy-detail');box.replaceChildren(make('div','LEGACY RECORD / '+r.id,'eyebrow'),make('h3',r.text),make('p',r.timeIso,'mono'),make('p','原始簽章 #'+r.signature,'mono'),make('p','原始內容雜湊一致（FNV-1a 64-bit；非數位簽章或可信時間戳）','muted'));
-   const deck=make('div',undefined,'deck');legacyDeck(r).forEach(c=>deck.append(make('span',c,/[♥♦]/.test(c)?'red':'')));box.append(deck,button('下載原始紀錄',()=>downloadFile(r.id+'.json',JSON.stringify(r,null,2),'application/json;charset=utf-8')));box.hidden=false;
+   const deck=make('div',undefined,'deck');legacyDeck(r).forEach(c=>deck.append(make('span',c,/[♥♦]/.test(c)?'red':'')));box.append(deck,button('下載原始紀錄',()=>downloadFile(r.id+'.json',JSON.stringify(r,null,2),'application/json;charset=utf-8')));box.append(button('下載 PNG 圖卡',()=>exportMomentPNG(r,true)));box.hidden=false;
   }));row.append(info,actions);section.append(row);
  }
 })();
