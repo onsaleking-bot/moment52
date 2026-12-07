@@ -24,3 +24,9 @@ A museum of the present, not fortune telling, motivational content or a technolo
 
 ## Handoff protocol
 Read this file and inspect actual Git/Vercel state before changing code. Update this checkpoint and changelog after each verified release. Recovery is not production approval; do not claim untested features work. Original DESIGN.md was not found on main; reconstruct design documentation only from verified project material and label it accordingly.
+
+## V2.2.0 compatibility checkpoint — 2026-12-07
+- Branch `release/v2.2.0-compat`; source in `release/v2.2.0/`. Recovery snapshot remains intact.
+- Legacy archive read-only viewer and raw JSON export implemented; original storage key and legacy signature retained. Test script `test-legacy.cjs` committed; runtime test evidence must be recorded before release.
+- PNG export implemented in commit `48b46dc86ad15ff5a4ff6bb1ad61b76f0bd2f822`: modern and legacy records, 1400x1800, complete card order, UTC time and original content hash; validates record before rendering. No silent text truncation; overly tall text returns error and recommends original backup. Browser rendering, download and font coverage remain untested.
+- Pending: browser acceptance tests, factory print and order functions, original product photos, preview deployment and production approval. Production unchanged. No additional paid services enabled.
