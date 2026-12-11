@@ -1150,6 +1150,8 @@ function handleLogoClick() {
                     <Button variant="secondary" onClick={() => goTo("about")}>
                       View Museum Map
                     </Button>
+                    <Button variant="secondary" href="/journal/">Journal / 思想出版</Button>
+                    <Button variant="secondary" href="/experiments/">Experiments / 互動展覽</Button>
                   </div>
                 </div>
 
