@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/agora",
+      "destination": "/agora/index.html"
+    },
+    {
       "source": "/library",
       "destination": "/library/index.html"
     },
