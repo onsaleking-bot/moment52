@@ -1,6 +1,30 @@
 {
   "rewrites": [
     {
+      "source": "/agora",
+      "destination": "/agora/index.html"
+    },
+    {
+      "source": "/library",
+      "destination": "/library/index.html"
+    },
+    {
+      "source": "/journal",
+      "destination": "/journal/index.html"
+    },
+    {
+      "source": "/journal/:slug",
+      "destination": "/journal/:slug/index.html"
+    },
+    {
+      "source": "/experiments",
+      "destination": "/experiments/index.html"
+    },
+    {
+      "source": "/experiments/:slug",
+      "destination": "/experiments/:slug/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
