@@ -9,6 +9,10 @@
       "destination": "/library/index.html"
     },
     {
+      "source": "/library/:slug",
+      "destination": "/library/:slug/index.html"
+    },
+    {
       "source": "/journal",
       "destination": "/journal/index.html"
     },
