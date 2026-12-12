@@ -1119,7 +1119,7 @@ function handleLogoClick() {
       </AnimatePresence>
 
       <main className="relative z-10 pt-16">
-        {view === "home" && <div className="border-b border-neutral-950/15 bg-[#ECE8DC]"><div className="mx-auto max-w-7xl px-5 py-5 md:px-8"><div className="flex flex-wrap items-baseline justify-between gap-3"><p className="text-xs uppercase tracking-[0.2em] text-neutral-600">The Opening Exhibition / V2.5</p><span className="text-xs text-neutral-600">12 篇原創文章 · 4 大展廳 · 7 款互動實驗</span></div><div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">{[["Journal","原創思想展廳","/journal/"],["Library","出版收藏","/library/"],["Experiments","互動實驗","/experiments/"],["Agora","思想廣場 · 預覽","/agora/"]].map(([name, zh, href]) => <a key={href} href={href} className="group border border-neutral-950/20 p-3 transition hover:border-neutral-950"><span className="block text-base font-medium">{name} <span aria-hidden="true">↗</span></span><span className="block text-xs text-neutral-600">{zh}</span></a>)}</div></div></div>}
+        {view === "home" && <div className="border-b border-neutral-950/15 bg-[#ECE8DC]"><div className="mx-auto max-w-7xl px-5 py-5 md:px-8"><div className="flex flex-wrap items-baseline justify-between gap-3"><p className="text-xs uppercase tracking-[0.2em] text-neutral-600">The Opening Exhibition / V2.6.1</p><span className="text-xs text-neutral-600">12 篇原創文章 · 4 大展廳 · 7 款互動實驗</span></div><div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">{[["Journal","原創思想展廳","/journal/"],["Library","出版審查中","/library/"],["Experiments","互動實驗","/experiments/"],["Agora","思想廣場 · 預覽","/agora/"]].map(([name, zh, href]) => <a key={href} href={href} className="group border border-neutral-950/20 p-3 transition hover:border-neutral-950"><span className="block text-base font-medium">{name} <span aria-hidden="true">↗</span></span><span className="block text-xs text-neutral-600">{zh}</span></a>)}</div></div></div>}
 
         <AnimatePresence mode="wait">
           {view === "home" && (
@@ -1191,29 +1191,7 @@ function handleLogoClick() {
                       </p>
                     </div>
 
-                    <div className="grid gap-3 border-t border-neutral-950/15 pt-6 sm:grid-cols-2">
-                      <div className="border border-neutral-950/15 p-4">
-                        <Mic className="mb-5 text-neutral-400" size={22} />
-                        <div className="text-lg">Listen.</div>
-                        <div className="mt-2 text-sm leading-relaxed text-neutral-600">
-                          環境音的時空簽章
-                        </div>
-                        <div className="mt-5 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.18em] text-neutral-400">
-                          <Lock size={12} /> Coming later
-                        </div>
-                      </div>
-
-                      <div className="border border-neutral-950/15 p-4">
-                        <Camera className="mb-5 text-neutral-400" size={22} />
-                        <div className="text-lg">Click.</div>
-                        <div className="mt-2 text-sm leading-relaxed text-neutral-600">
-                          影像瞬間的絕對孤獨隨機化
-                        </div>
-                        <div className="mt-5 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.18em] text-neutral-400">
-                          <Lock size={12} /> Coming later
-                        </div>
-                      </div>
-                    </div>
+                    
                   </div>
                 </div>
               </div>
@@ -1525,60 +1503,7 @@ function handleLogoClick() {
                 </h1>
               </div>
 
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="border border-neutral-950 bg-[#ECE8DC] p-6 md:p-8">
-                  <div className="mb-20 text-[0.65rem] uppercase tracking-[0.24em] text-neutral-500">
-                    Main Institution
-                  </div>
-                  <h2 className="text-5xl font-medium tracking-[-0.09em]">52!</h2>
-                  <p className="mt-6 leading-[2] text-neutral-700">
-                    52! 是一座冷靜的當下博物館。它不占卜、不勵志、不灌雞湯、不解釋人生。
-                    它只保存那些再也不會重來的瞬間。
-                  </p>
-                  <p className="mt-6 leading-[2] text-neutral-700">
-                    一副 52 張牌完整排列共有約 {FACTORIAL_SHORT} 種可能。每一次排列，都幾乎是宇宙第一次出現。
-                    這是 52! 的數學底層，也是「此刻唯一」的理性支撐。
-                  </p>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="border border-neutral-950 p-6">
-                    <Eye className="mb-8" size={28} />
-                    <div className="text-[0.65rem] uppercase tracking-[0.24em] text-neutral-500">
-                      Permanent Exhibition 01
-                    </div>
-                    <h3 className="mt-3 text-4xl font-medium tracking-[-0.08em]">Look.</h3>
-                    <p className="mt-5 leading-[1.9] text-neutral-700">
-                      看見。此刻文字的時空封存。
-                      使用者寫下「此刻我看見」，生成一張 Moment Card。
-                    </p>
-                  </div>
-
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div className="border border-neutral-950/20 p-6 opacity-70">
-                      <Mic className="mb-8" size={24} />
-                      <div className="text-[0.65rem] uppercase tracking-[0.24em] text-neutral-500">
-                        Future Wing
-                      </div>
-                      <h3 className="mt-3 text-3xl font-medium tracking-[-0.08em]">Listen.</h3>
-                      <p className="mt-5 text-sm leading-[1.9] text-neutral-700">
-                        聆聽。封存這一刻環境音的時空簽章。
-                      </p>
-                    </div>
-
-                    <div className="border border-neutral-950/20 p-6 opacity-70">
-                      <Camera className="mb-8" size={24} />
-                      <div className="text-[0.65rem] uppercase tracking-[0.24em] text-neutral-500">
-                        Future Wing
-                      </div>
-                      <h3 className="mt-3 text-3xl font-medium tracking-[-0.08em]">Click.</h3>
-                      <p className="mt-5 text-sm leading-[1.9] text-neutral-700">
-                        捕捉。某一瞬間影像的絕對孤獨隨機化。
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              
             </motion.section>
           )}
         </AnimatePresence>

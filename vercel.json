@@ -1,36 +1,132 @@
 {
   "rewrites": [
     {
-      "source": "/agora",
-      "destination": "/agora/index.html"
-    },
-    {
-      "source": "/library",
-      "destination": "/library/index.html"
-    },
-    {
-      "source": "/library/:slug",
-      "destination": "/library/:slug/index.html"
-    },
-    {
       "source": "/journal",
       "destination": "/journal/index.html"
     },
     {
-      "source": "/journal/:slug",
-      "destination": "/journal/:slug/index.html"
+      "source": "/journal/52-factorial",
+      "destination": "/journal/52-factorial/index.html"
     },
     {
       "source": "/experiments",
       "destination": "/experiments/index.html"
     },
     {
-      "source": "/experiments/:slug",
-      "destination": "/experiments/:slug/index.html"
+      "source": "/experiments/life-in-weeks",
+      "destination": "/experiments/life-in-weeks/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/"
+      "source": "/experiments/your-time",
+      "destination": "/experiments/your-time/index.html"
+    },
+    {
+      "source": "/library",
+      "destination": "/library/index.html"
+    },
+    {
+      "source": "/experiments/facts-vs-stories",
+      "destination": "/experiments/facts-vs-stories/index.html"
+    },
+    {
+      "source": "/experiments/the-empty-boat",
+      "destination": "/experiments/the-empty-boat/index.html"
+    },
+    {
+      "source": "/experiments/delegation-map",
+      "destination": "/experiments/delegation-map/index.html"
+    },
+    {
+      "source": "/experiments/the-question",
+      "destination": "/experiments/the-question/index.html"
+    },
+    {
+      "source": "/experiments/the-scale-of-52",
+      "destination": "/experiments/the-scale-of-52/index.html"
+    },
+    {
+      "source": "/journal/the-universe-is-a-question",
+      "destination": "/journal/the-universe-is-a-question/index.html"
+    },
+    {
+      "source": "/journal/the-great-disentanglement-manifesto",
+      "destination": "/journal/the-great-disentanglement-manifesto/index.html"
+    },
+    {
+      "source": "/journal/facts-vs-stories",
+      "destination": "/journal/facts-vs-stories/index.html"
+    },
+    {
+      "source": "/journal/a-map-of-consciousness-vibration",
+      "destination": "/journal/a-map-of-consciousness-vibration/index.html"
+    },
+    {
+      "source": "/journal/when-ai-becomes-your-identity-agent",
+      "destination": "/journal/when-ai-becomes-your-identity-agent/index.html"
+    },
+    {
+      "source": "/journal/is-the-moon-still-there",
+      "destination": "/journal/is-the-moon-still-there/index.html"
+    },
+    {
+      "source": "/journal/the-dual-core-advantage",
+      "destination": "/journal/the-dual-core-advantage/index.html"
+    },
+    {
+      "source": "/journal/practicing-small-deaths",
+      "destination": "/journal/practicing-small-deaths/index.html"
+    },
+    {
+      "source": "/journal/the-firefighter-self",
+      "destination": "/journal/the-firefighter-self/index.html"
+    },
+    {
+      "source": "/journal/alien-intelligence",
+      "destination": "/journal/alien-intelligence/index.html"
+    },
+    {
+      "source": "/journal/system-delay",
+      "destination": "/journal/system-delay/index.html"
+    },
+    {
+      "source": "/journal/the-infinite-game-and-the-empty-boat",
+      "destination": "/journal/the-infinite-game-and-the-empty-boat/index.html"
+    },
+    {
+      "source": "/journal/collection-unknown",
+      "destination": "/journal/collection-unknown/index.html"
+    },
+    {
+      "source": "/journal/collection-existence",
+      "destination": "/journal/collection-existence/index.html"
+    },
+    {
+      "source": "/journal/collection-disentanglement",
+      "destination": "/journal/collection-disentanglement/index.html"
+    },
+    {
+      "source": "/journal/collection-art-of-being",
+      "destination": "/journal/collection-art-of-being/index.html"
+    },
+    {
+      "source": "/library/monk-ceo",
+      "destination": "/library/monk-ceo/index.html"
+    },
+    {
+      "source": "/library/probability-waves",
+      "destination": "/library/probability-waves/index.html"
+    },
+    {
+      "source": "/library/the-great-disentanglement",
+      "destination": "/library/the-great-disentanglement/index.html"
+    },
+    {
+      "source": "/library/the-structure-of-relationships",
+      "destination": "/library/the-structure-of-relationships/index.html"
+    },
+    {
+      "source": "/agora",
+      "destination": "/agora/index.html"
     }
   ]
 }
