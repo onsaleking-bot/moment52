@@ -1152,6 +1152,7 @@ function handleLogoClick() {
                     </Button>
                     <Button variant="secondary" href="/journal/">Journal / 思想出版</Button>
                     <Button variant="secondary" href="/experiments/">Experiments / 互動展覽</Button>
+                    <Button variant="secondary" href="/library/">Library / 出版收藏</Button>
                   </div>
                 </div>
 
