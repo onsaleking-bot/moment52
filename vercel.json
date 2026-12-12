@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/library",
+      "destination": "/library/index.html"
+    },
+    {
       "source": "/journal",
       "destination": "/journal/index.html"
     },
