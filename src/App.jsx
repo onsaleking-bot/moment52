@@ -1034,6 +1034,10 @@ function handleLogoClick() {
   const navItems = [
     ["home", "Museum"],
     ["look", "Look."],
+    ["journal", "Journal", "/journal/"],
+    ["library", "Library", "/library/"],
+    ["experiments", "Experiments", "/experiments/"],
+    ["agora", "Agora", "/agora/"],
     ["archive", "Archive"],
     ["shop", "Shop"],
     ["about", "About"]
@@ -1051,13 +1055,15 @@ function handleLogoClick() {
             aria-label="Go to museum entrance"
           >
             <span className="text-2xl font-medium tracking-[-0.06em]">52!</span>
-            <span className="hidden text-[0.62rem] uppercase tracking-[0.26em] text-neutral-500 sm:inline">
+            <span className="hidden text-[0.62rem] uppercase tracking-[0.16em] text-neutral-500 2xl:inline">
               The Museum of the Only Moment
             </span>
           </button>
 
-          <nav className="hidden items-center gap-7 md:flex">
-            {navItems.map(([key, label]) => (
+          <nav className="hidden items-center gap-4 xl:flex">
+            {navItems.map(([key, label, href]) => href ? (
+              <a key={key} href={href} className="text-[0.68rem] uppercase tracking-[0.12em] text-neutral-600 transition hover:text-neutral-950">{label}</a>
+            ) : (
               <button
                 key={key}
                 onClick={() => goTo(key)}
@@ -1078,7 +1084,7 @@ function handleLogoClick() {
             </button>
           </nav>
 
-          <button className="md:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+          <button className="xl:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Menu size={24} />
           </button>
         </div>
@@ -1087,8 +1093,10 @@ function handleLogoClick() {
       <AnimatePresence>
         {menuOpen && (
           <Modal onClose={() => setMenuOpen(false)}>
-            <div className="space-y-6 pt-8">
-              {navItems.map(([key, label]) => (
+            <div className="max-h-[65vh] space-y-4 overflow-y-auto pt-8">
+              {navItems.map(([key, label, href]) => href ? (
+                <a key={key} href={href} className="block w-full border-b border-neutral-950/15 pb-3 text-left text-xl tracking-[-0.04em]">{label}</a>
+              ) : (
                 <button
                   key={key}
                   onClick={() => goTo(key)}
@@ -1111,6 +1119,8 @@ function handleLogoClick() {
       </AnimatePresence>
 
       <main className="relative z-10 pt-16">
+        {view === "home" && <div className="border-b border-neutral-950/15 bg-[#ECE8DC]"><div className="mx-auto max-w-7xl px-5 py-5 md:px-8"><div className="flex flex-wrap items-baseline justify-between gap-3"><p className="text-xs uppercase tracking-[0.2em] text-neutral-600">The Opening Exhibition / V2.5</p><span className="text-xs text-neutral-600">12 篇原創文章 · 4 大展廳 · 7 款互動實驗</span></div><div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">{[["Journal","原創思想展廳","/journal/"],["Library","出版收藏","/library/"],["Experiments","互動實驗","/experiments/"],["Agora","思想廣場 · 預覽","/agora/"]].map(([name, zh, href]) => <a key={href} href={href} className="group border border-neutral-950/20 p-3 transition hover:border-neutral-950"><span className="block text-base font-medium">{name} <span aria-hidden="true">↗</span></span><span className="block text-xs text-neutral-600">{zh}</span></a>)}</div></div></div>}
+
         <AnimatePresence mode="wait">
           {view === "home" && (
             <motion.section
